@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { onMounted, reactive } from 'vue'
+import { onMounted } from 'vue'
 import CauldronPanel from './components/CauldronPanel.vue'
 import CustomerQueue from './components/CustomerQueue.vue'
 import MarketPanel from './components/MarketPanel.vue'
@@ -7,9 +7,9 @@ import PlayerStats from './components/PlayerStats.vue'
 import RecipeBook from './components/RecipeBook.vue'
 import RewardModal from './components/RewardModal.vue'
 import VitrinePanel from './components/VitrinePanel.vue'
-import { useGame } from './composables/useGame.ts'
+import { useGameStore } from './stores/gameStore.ts'
 
-const game = reactive(useGame())
+const game = useGameStore()
 
 onMounted(() => {
   void game.initialize()
